@@ -67,9 +67,16 @@ def create_rules_file_key():
 
     print(f"Rules key file created at: {key_file_path}")
 
+
 def write_manifest(db_version):
-    with open(os.path.join(DST_DIR, "manifest.json"), "w") as f:
-        json.dump({"db_version": db_version, "schema_version": 1}, f)
+    match = re.search(r"\d+", str(db_version))
+    if not match:
+        raise ValueError(f"Could not extract a schema version digit from db_version: {db_version!r}")
+
+    schema_version = int(match.group(0))
+    manifest_path = os.path.join(DST_DIR, "manifest.json")
+    with open(manifest_path, "w") as f:
+        json.dump({"db_version": db_version, "schema_version": schema_version}, f)
 
 if __name__ == "__main__":
     clean_and_copy_rules()
