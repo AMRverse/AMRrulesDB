@@ -1,4 +1,4 @@
-import json, sys, os
+import json, sys, os, re
 import csv
 DST_DIR = "build/rules"  
 SRC_DIR = "rules/"       
